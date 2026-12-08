@@ -29,17 +29,9 @@ A continuación se muestran capturas de pantalla de la interfaz y el funcionamie
 
 ### Interfaz Principal
 
-![Interfaz Principal](assets/interfaz_principal.png)
+![Interfaz Principal](assets/imagen_1.png)
 
 *Descripción: Vista general de la pantalla de inicio y el área de entrada de mensajes.*
-
-### Ejemplo de Conversación
-
-![Ejemplo de Conversación](assets/ejemplo_conversacion.png)
-
-*Descripción: Demostración de una interacción completa entre el usuario y el asistente.*
-
-*(Nota: Reemplaza las rutas de las imágenes anteriores con los enlaces o rutas locales de tus capturas de pantalla en el repositorio).*
 
 ## Instalación y Uso Local
 
