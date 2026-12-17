@@ -80,7 +80,8 @@ TEXTS = {
             "Estás viendo una **demostración de solo lectura** en Streamlit Cloud porque "
             "no hay una API key activa configurada. Para usar el chat de forma interactiva, "
             "descarga o clona el proyecto y configura un archivo `.env` con tu propia "
-            "`GEMINI_API_KEY` (puedes usar `.env.example` como plantilla)."
+            "`GEMINI_API_KEY` (puedes usar `.env.example` como plantilla). "
+            "En local también puedes adjuntar imágenes y PDF."
         ),
         "demo_chat_input": "Modo demostración (solo lectura): configura tu .env en local para chatear",
         "missing_key_error": (
@@ -111,7 +112,8 @@ TEXTS = {
             "You are viewing a **read-only demo** on Streamlit Cloud because "
             "there is no active API key configured. To use the chat interactively, "
             "download or clone the project and configure a `.env` file with your own "
-            "`GEMINI_API_KEY` (you can use `.env.example` as a template)."
+            "`GEMINI_API_KEY` (you can use `.env.example` as a template). "
+            "Running locally, you can also attach images and PDFs."
         ),
         "demo_chat_input": "Demo mode (read-only): configure your local .env to chat",
         "missing_key_error": (
