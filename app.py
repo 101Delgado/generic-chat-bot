@@ -91,6 +91,7 @@ TEXTS = {
         "chat_input": "Escribe tu mensaje aquí...",
         "spinner": "Pensando...",
         "empty_reply": "No se recibió texto en la respuesta.",
+        "file_too_big": "El archivo supera los 10 MB.",
         "api_error": "Error al consultar la API de Gemini",
     },
     "en": {
@@ -121,6 +122,7 @@ TEXTS = {
         "chat_input": "Type your message here...",
         "spinner": "Thinking...",
         "empty_reply": "No text was received in the response.",
+        "file_too_big": "The file is larger than 10 MB.",
         "api_error": "Error querying the Gemini API",
     },
 }
@@ -227,6 +229,8 @@ def renderizar_mensajes(mensajes: list[dict[str, str]], contenedor) -> None:
         for message in mensajes:
             with st.chat_message(message["role"]):
                 st.markdown(message["content"])
+                if message.get("image"):
+                    st.image(message["image"], width=250)
 
 
 @st.cache_resource
@@ -316,18 +320,32 @@ if "gemini_chat" not in st.session_state:
 chat_container = st.container(height=CHAT_CONTAINER_HEIGHT, border=True)
 renderizar_mensajes(st.session_state.messages, chat_container)
 
-if prompt := st.chat_input(t["chat_input"]):
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with chat_container:
-        with st.chat_message("user"):
-            st.markdown(prompt)
+if prompt := st.chat_input(
+    t["chat_input"], accept_file=True, file_type=["png", "jpg", "jpeg", "pdf"]
+):
+    texto = prompt.text
+    partes = [texto] if texto else []
+    mensaje = {"role": "user", "content": texto}
 
+    if prompt.files:
+        archivo = prompt.files[0]
+        if archivo.size > 10 * 1024 * 1024:
+            st.error(t["file_too_big"])
+            st.stop()
+        datos = archivo.getvalue()
+        partes.append(types.Part.from_bytes(data=datos, mime_type=archivo.type))
+        mensaje["content"] = f"{texto}\n\n📎 {archivo.name}"
+        if archivo.type.startswith("image/"):
+            mensaje["image"] = datos
+
+    st.session_state.messages.append(mensaje)
+    renderizar_mensajes([mensaje], chat_container)
+    with chat_container:
         with st.chat_message("assistant"):
             with st.spinner(t["spinner"]):
                 try:
                     response = st.session_state.gemini_chat.send_message(
-                        prompt,
-                        config=generation_config,
+                        partes, config=generation_config
                     )
                     reply = response.text or t["empty_reply"]
                     st.markdown(reply)
